@@ -5,8 +5,8 @@ Plugin URI:  https://wordpress.org/plugins/content-control/
 Donate link: https://jungleplugins.com/donate/
 Tags: access, content, content restriction,  permission, private,  restrict, restrict access, restriction, user, visibility, widget
 Requires at least: 3.5.0
-Tested up to: 4.8.0
-Stable tag: 1.0.3
+Tested up to: 5.2.3
+Stable tag: 1.1.0
 Minimum PHP: 5.3
 License: GNU Version 3 or Any Later Version
 
@@ -66,8 +66,6 @@ If you need help getting started with Content Control please see [FAQs][faq page
 [faq page]: https://wordpress.org/plugins/content-control/faq/ "Content Control FAQ"
 
 
-
-
 == Frequently Asked Questions ==
 
 = Where can I get support? =
@@ -96,6 +94,12 @@ Bugs can be reported either in our support forum or preferably on the [Content C
 7. Restrict widgets as well.
 
 == Changelog ==
+
+= v1.1.0 =
+* Improvement: Added default denial message to shortcode.
+* Improvement: Render nested shortcodes in the [content_control] shortcode.
+* Fix: Bug where multiple roles checked together in restriction editor.
+
 = v1.0.3 =
 * Fix: Minor notice on activation.
 
