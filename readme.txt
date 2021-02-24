@@ -1,12 +1,12 @@
-﻿=== Content Control - User Access Restriction Plugin ===
-Contributors: codeatlantic, danieliser
+=== Content Control - User Access Restriction Plugin ===
+Contributors: codeatlantic, danieliser, jungleplugins
 Author URI:  https://code-atlantic.com/
 Plugin URI:  https://wordpress.org/plugins/content-control/
 Donate link: https://code-atlantic.com/donate/
 Tags: access, content, content restriction,  permission, private,  restrict, restrict access, restriction, user, visibility, widget
 Requires at least: 3.5.0
-Tested up to: 5.5
-Stable tag: 1.1.4
+Tested up to: 5.7
+Stable tag: 1.1.5
 Requires PHP: 5.3
 License: GPLv3 or Any Later Version
 
@@ -41,6 +41,7 @@ Content Control is built by the [Code Atlantic][codeatlantic] team. We create hi
 Check out some of our most popular plugins:
 
 * [Popup Maker][popupmaker] - #1 Popup & Marketing Plugin for WordPress
+* [Ahoy][ahoy] - Automated Marketing Messages for WordPress
 * [User Menus][usermenus] - Show Or Hide Menu Items For Different Users
 
 **Requires WordPress 3.6 and PHP 5.3**
@@ -48,6 +49,8 @@ Check out some of our most popular plugins:
 [codeatlantic]: https://code-atlantic.com "Code Atlantic - High Quality WordPress Plugins"
 
 [popupmaker]: https://wppopupmaker.com "#1 Popup & Marketing Plugin for WordPress"
+
+[ahoy]: https://useahoy.com "Automated Marketing Messages for WordPress"
 
 [usermenus]: https://wordpress.org/plugins/user-menus/ "Show Or Hide Menu Items For Different Users"
 
@@ -73,12 +76,16 @@ If you need help getting started with Content Control please see [FAQs][faq page
 
 = Where can I get support? =
 
-If you get stuck, you can ask for help in the [Content Control Plugin Forum](http://wordpress.org/support/plugin/content-control).
+If you get stuck, you can ask for help in the [Content Control Plugin Forum][support forum].
 
 = Where can I report bugs or contribute to the project? =
 
-Bugs can be reported either in our support forum or preferably on the [Content Control GitHub repo](https://github.com/jungleplugins/content-control/issues).
+Bugs can be reported either in our support forum or preferably on the [Content Control GitHub][github issues] repository (link to GitHub repo).
 
+
+[github issues]: https://github.com/jungleplugins/content-control/issues "GitHub Issue tracker for Content Control by Jungle Plugins"
+
+[support forum]: http://wordpress.org/support/plugin/content-control "Content Control Plugin Forum"
 
 == Screenshots ==
 
@@ -91,6 +98,9 @@ Bugs can be reported either in our support forum or preferably on the [Content C
 7. Restrict widgets as well.
 
 == Changelog ==
+
+= v1.1.5 - 02/22/2021 =
+* Fix: Issue where roles with `-` would not save when checked.
 
 = v1.1.4 - 03/24/2020 =
 * Improvement: Added gettext handling for several strings that were not translatable.
