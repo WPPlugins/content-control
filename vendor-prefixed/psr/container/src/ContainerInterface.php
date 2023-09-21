@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by code-atlantic on 19-September-2023 using Strauss.
+ * Modified by code-atlantic on 21-September-2023 using Strauss.
  * @see https://github.com/BrianHenryIE/strauss
  */
 
