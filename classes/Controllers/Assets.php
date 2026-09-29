@@ -10,6 +10,7 @@ namespace ContentControl\Controllers;
 
 use ContentControl\Base\Controller;
 
+use function ContentControl\get_all_plugin_options;
 use function ContentControl\Rules\allowed_user_roles;
 
 defined( 'ABSPATH' ) || exit;
@@ -47,6 +48,10 @@ class Assets extends Controller {
 		// Strip last number from version as they won't be breaking changes.
 		$wp_version = preg_replace( '/\.\d+$/', '', $wp_version );
 
+		$is_pro_installed = \ContentControl\is_plugin_installed( 'content-control-pro/content-control-pro.php' );
+		$is_pro_active    = $is_pro_installed && is_plugin_active( 'content-control-pro/content-control-pro.php' );
+		$legacy_pro       = $this->container->is_legacy_pro_active();
+
 		$packages = [
 			'block-editor'  => [
 				'handle'   => 'content-control-block-editor',
@@ -69,11 +74,22 @@ class Assets extends Controller {
 			'components'    => [
 				'handle' => 'content-control-components',
 				'styles' => true,
+				'deps'   => [
+					// This is required for tinymce components.
+					'wp-tinymce',
+					// This is required for all tinyMCE plugins.
+					'wp-block-library',
+				],
 			],
 			'core-data'     => [
-				'handle' => 'content-control-core-data',
-				'deps'   => [
+				'handle'   => 'content-control-core-data',
+				'deps'     => [
 					'wp-api',
+				],
+				'varsName' => 'contentControlCoreData',
+				'vars'     => [
+					'currentSettings'  => get_all_plugin_options(),
+					'legacyProLicense' => $legacy_pro,
 				],
 			],
 			'data'          => [
@@ -99,15 +115,18 @@ class Assets extends Controller {
 				'handle'   => 'content-control-settings-page',
 				'varsName' => 'contentControlSettingsPage',
 				'vars'     => [
-					'pluginUrl'    => $this->container->get( 'url' ),
-					'wpVersion'    => $wp_version,
-					'adminUrl'     => admin_url(),
-					'restBase'     => 'content-control/v2',
-					'userRoles'    => allowed_user_roles(),
-					'logUrl'       => current_user_can( 'manage_options' ) ? $this->container->get( 'logging' )->get_file_url() : false,
-					'rolesAndCaps' => wp_roles()->roles,
-					'version'      => $this->container->get( 'version' ),
-					'permissions'  => $permissions,
+					'pluginUrl'        => $this->container->get( 'url' ),
+					'wpVersion'        => $wp_version,
+					'adminUrl'         => admin_url(),
+					'restBase'         => 'content-control/v2',
+					'userRoles'        => allowed_user_roles(),
+					'logUrl'           => current_user_can( 'manage_options' ) ? $this->container->get( 'logging' )->get_file_url() : false,
+					'rolesAndCaps'     => wp_roles()->roles,
+					'version'          => $this->container->get( 'version' ),
+					'permissions'      => $permissions,
+					'isProInstalled'   => $is_pro_installed,
+					'isProActivated'   => $is_pro_active,
+					'legacyProLicense' => $legacy_pro,
 				],
 				'styles'   => true,
 			],

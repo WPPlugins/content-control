@@ -4,10 +4,10 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit3d2bb497a30374d8d380fe9a2f15a201
+class ComposerStaticInit95476bf9f66381089c698682c0f97a82
 {
     public static $prefixLengthsPsr4 = array (
-        'C' => 
+        'C' =>
         array (
             'ContentControl\\' => 15,
             'Composer\\Installers\\' => 20,
@@ -15,11 +15,11 @@ class ComposerStaticInit3d2bb497a30374d8d380fe9a2f15a201
     );
 
     public static $prefixDirsPsr4 = array (
-        'ContentControl\\' => 
+        'ContentControl\\' =>
         array (
             0 => __DIR__ . '/../..' . '/classes',
         ),
-        'Composer\\Installers\\' => 
+        'Composer\\Installers\\' =>
         array (
             0 => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers',
         ),
@@ -35,6 +35,7 @@ class ComposerStaticInit3d2bb497a30374d8d380fe9a2f15a201
         'Composer\\Installers\\BaseInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/BaseInstaller.php',
         'Composer\\Installers\\BitrixInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/BitrixInstaller.php',
         'Composer\\Installers\\BonefishInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/BonefishInstaller.php',
+        'Composer\\Installers\\BotbleInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/BotbleInstaller.php',
         'Composer\\Installers\\CakePHPInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/CakePHPInstaller.php',
         'Composer\\Installers\\ChefInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/ChefInstaller.php',
         'Composer\\Installers\\CiviCrmInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/CiviCrmInstaller.php',
@@ -42,6 +43,7 @@ class ComposerStaticInit3d2bb497a30374d8d380fe9a2f15a201
         'Composer\\Installers\\CockpitInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/CockpitInstaller.php',
         'Composer\\Installers\\CodeIgniterInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/CodeIgniterInstaller.php',
         'Composer\\Installers\\Concrete5Installer' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/Concrete5Installer.php',
+        'Composer\\Installers\\ConcreteCMSInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/ConcreteCMSInstaller.php',
         'Composer\\Installers\\CroogoInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/CroogoInstaller.php',
         'Composer\\Installers\\DecibelInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/DecibelInstaller.php',
         'Composer\\Installers\\DframeInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/DframeInstaller.php',
@@ -52,6 +54,7 @@ class ComposerStaticInit3d2bb497a30374d8d380fe9a2f15a201
         'Composer\\Installers\\EliasisInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/EliasisInstaller.php',
         'Composer\\Installers\\ExpressionEngineInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/ExpressionEngineInstaller.php',
         'Composer\\Installers\\EzPlatformInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/EzPlatformInstaller.php',
+        'Composer\\Installers\\ForkCMSInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/ForkCMSInstaller.php',
         'Composer\\Installers\\FuelInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/FuelInstaller.php',
         'Composer\\Installers\\FuelphpInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/FuelphpInstaller.php',
         'Composer\\Installers\\GravInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/GravInstaller.php',
@@ -136,22 +139,24 @@ class ComposerStaticInit3d2bb497a30374d8d380fe9a2f15a201
         'ContentControl\\Controllers\\Assets' => __DIR__ . '/../..' . '/classes/Controllers/Assets.php',
         'ContentControl\\Controllers\\BlockEditor' => __DIR__ . '/../..' . '/classes/Controllers/BlockEditor.php',
         'ContentControl\\Controllers\\Compatibility' => __DIR__ . '/../..' . '/classes/Controllers/Compatibility.php',
+        'ContentControl\\Controllers\\Compatibility\\BetterDocs' => __DIR__ . '/../..' . '/classes/Controllers/Compatibility/BetterDocs.php',
         'ContentControl\\Controllers\\Compatibility\\Divi' => __DIR__ . '/../..' . '/classes/Controllers/Compatibility/Divi.php',
         'ContentControl\\Controllers\\Compatibility\\Elementor' => __DIR__ . '/../..' . '/classes/Controllers/Compatibility/Elementor.php',
+        'ContentControl\\Controllers\\Compatibility\\QueryMonitor' => __DIR__ . '/../..' . '/classes/Controllers/Compatibility/QueryMonitor.php',
+        'ContentControl\\Controllers\\Compatibility\\TheEventsCalendar' => __DIR__ . '/../..' . '/classes/Controllers/Compatibility/TheEventsCalendar.php',
         'ContentControl\\Controllers\\Frontend' => __DIR__ . '/../..' . '/classes/Controllers/Frontend.php',
         'ContentControl\\Controllers\\Frontend\\Blocks' => __DIR__ . '/../..' . '/classes/Controllers/Frontend/Blocks.php',
         'ContentControl\\Controllers\\Frontend\\Restrictions' => __DIR__ . '/../..' . '/classes/Controllers/Frontend/Restrictions.php',
         'ContentControl\\Controllers\\Frontend\\Restrictions\\MainQuery' => __DIR__ . '/../..' . '/classes/Controllers/Frontend/Restrictions/MainQuery.php',
         'ContentControl\\Controllers\\Frontend\\Restrictions\\PostContent' => __DIR__ . '/../..' . '/classes/Controllers/Frontend/Restrictions/PostContent.php',
         'ContentControl\\Controllers\\Frontend\\Restrictions\\QueryPosts' => __DIR__ . '/../..' . '/classes/Controllers/Frontend/Restrictions/QueryPosts.php',
+        'ContentControl\\Controllers\\Frontend\\Restrictions\\QueryTerms' => __DIR__ . '/../..' . '/classes/Controllers/Frontend/Restrictions/QueryTerms.php',
+        'ContentControl\\Controllers\\Frontend\\Restrictions\\RestAPI' => __DIR__ . '/../..' . '/classes/Controllers/Frontend/Restrictions/RestAPI.php',
         'ContentControl\\Controllers\\Frontend\\Widgets' => __DIR__ . '/../..' . '/classes/Controllers/Frontend/Widgets.php',
         'ContentControl\\Controllers\\PostTypes' => __DIR__ . '/../..' . '/classes/Controllers/PostTypes.php',
         'ContentControl\\Controllers\\RestAPI' => __DIR__ . '/../..' . '/classes/Controllers/RestAPI.php',
         'ContentControl\\Controllers\\Shortcodes' => __DIR__ . '/../..' . '/classes/Controllers/Shortcodes.php',
         'ContentControl\\Controllers\\TrustedLogin' => __DIR__ . '/../..' . '/classes/Controllers/TrustedLogin.php',
-        'ContentControl\\Installers\\Install_Skin' => __DIR__ . '/../..' . '/classes/Installers/Install_Skin.php',
-        'ContentControl\\Installers\\PluginSilentUpgrader' => __DIR__ . '/../..' . '/classes/Installers/PluginSilentUpgrader.php',
-        'ContentControl\\Installers\\PluginSilentUpgraderSkin' => __DIR__ . '/../..' . '/classes/Installers/PluginSilentUpgraderSkin.php',
         'ContentControl\\Interfaces\\Controller' => __DIR__ . '/../..' . '/classes/Interfaces/Controller.php',
         'ContentControl\\Interfaces\\Upgrade' => __DIR__ . '/../..' . '/classes/Interfaces/Upgrade.php',
         'ContentControl\\Models\\Restriction' => __DIR__ . '/../..' . '/classes/Models/Restriction.php',
@@ -161,20 +166,22 @@ class ComposerStaticInit3d2bb497a30374d8d380fe9a2f15a201
         'ContentControl\\Models\\RuleEngine\\Rule' => __DIR__ . '/../..' . '/classes/Models/RuleEngine/Rule.php',
         'ContentControl\\Models\\RuleEngine\\Set' => __DIR__ . '/../..' . '/classes/Models/RuleEngine/Set.php',
         'ContentControl\\Plugin\\Autoloader' => __DIR__ . '/../..' . '/classes/Plugin/Autoloader.php',
-        'ContentControl\\Plugin\\Connect' => __DIR__ . '/../..' . '/classes/Plugin/Connect.php',
         'ContentControl\\Plugin\\Core' => __DIR__ . '/../..' . '/classes/Plugin/Core.php',
         'ContentControl\\Plugin\\Install' => __DIR__ . '/../..' . '/classes/Plugin/Install.php',
         'ContentControl\\Plugin\\License' => __DIR__ . '/../..' . '/classes/Plugin/License.php',
         'ContentControl\\Plugin\\Logging' => __DIR__ . '/../..' . '/classes/Plugin/Logging.php',
         'ContentControl\\Plugin\\Options' => __DIR__ . '/../..' . '/classes/Plugin/Options.php',
         'ContentControl\\Plugin\\Prerequisites' => __DIR__ . '/../..' . '/classes/Plugin/Prerequisites.php',
-        'ContentControl\\Plugin\\Upgrader' => __DIR__ . '/../..' . '/classes/Plugin/Upgrader.php',
+        'ContentControl\\QueryMonitor\\Collector' => __DIR__ . '/../..' . '/classes/QueryMonitor/Collector.php',
+        'ContentControl\\QueryMonitor\\Data' => __DIR__ . '/../..' . '/classes/QueryMonitor/Data.php',
+        'ContentControl\\QueryMonitor\\Output' => __DIR__ . '/../..' . '/classes/QueryMonitor/Output.php',
         'ContentControl\\RestAPI\\BlockTypes' => __DIR__ . '/../..' . '/classes/RestAPI/BlockTypes.php',
         'ContentControl\\RestAPI\\License' => __DIR__ . '/../..' . '/classes/RestAPI/License.php',
         'ContentControl\\RestAPI\\ObjectSearch' => __DIR__ . '/../..' . '/classes/RestAPI/ObjectSearch.php',
         'ContentControl\\RestAPI\\Settings' => __DIR__ . '/../..' . '/classes/RestAPI/Settings.php',
         'ContentControl\\RuleEngine\\Handler' => __DIR__ . '/../..' . '/classes/RuleEngine/Handler.php',
         'ContentControl\\RuleEngine\\Rules' => __DIR__ . '/../..' . '/classes/RuleEngine/Rules.php',
+        'ContentControl\\Services\\Globals' => __DIR__ . '/../..' . '/classes/Services/Globals.php',
         'ContentControl\\Services\\Restrictions' => __DIR__ . '/../..' . '/classes/Services/Restrictions.php',
         'ContentControl\\Services\\UpgradeStream' => __DIR__ . '/../..' . '/classes/Services/UpgradeStream.php',
         'ContentControl\\Upgrades\\Backup' => __DIR__ . '/../..' . '/classes/Upgrades/Backup.php',
@@ -220,14 +227,15 @@ class ComposerStaticInit3d2bb497a30374d8d380fe9a2f15a201
         'ContentControl\\Vendor\\TrustedLogin\\SiteAccess' => __DIR__ . '/../..' . '/vendor-prefixed/trustedlogin/client/src/SiteAccess.php',
         'ContentControl\\Vendor\\TrustedLogin\\SupportRole' => __DIR__ . '/../..' . '/vendor-prefixed/trustedlogin/client/src/SupportRole.php',
         'ContentControl\\Vendor\\TrustedLogin\\SupportUser' => __DIR__ . '/../..' . '/vendor-prefixed/trustedlogin/client/src/SupportUser.php',
+        'ContentControl\\Vendor\\TrustedLogin\\Utils' => __DIR__ . '/../..' . '/vendor-prefixed/trustedlogin/client/src/Utils.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit3d2bb497a30374d8d380fe9a2f15a201::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit3d2bb497a30374d8d380fe9a2f15a201::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit3d2bb497a30374d8d380fe9a2f15a201::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit95476bf9f66381089c698682c0f97a82::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit95476bf9f66381089c698682c0f97a82::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit95476bf9f66381089c698682c0f97a82::$classMap;
 
         }, null, ClassLoader::class);
     }

@@ -92,11 +92,11 @@ class QueryPosts extends Controller {
 	 * @return \WP_Post[]
 	 */
 	public function restrict_query_posts( $posts, $query ) {
-		if ( protection_is_disabled() ) {
+		if ( query_can_be_ignored( $query ) ) {
 			return $posts;
 		}
 
-		if ( query_can_be_ignored( $query ) ) {
+		if ( protection_is_disabled() ) {
 			return $posts;
 		}
 
@@ -131,7 +131,12 @@ class QueryPosts extends Controller {
 			 */
 			do_action( 'content_control/restrict_archive_post', $restriction, $post_id );
 
-			$handling = $query->is_main_query() ? $restriction->archive_handling : $restriction->additional_query_handling;
+			$handling = $query->is_main_query() ? $restriction->get_setting( 'archiveHandling' ) : $restriction->get_setting( 'additionalQueryHandling' );
+
+			// If this is a search query and showInSearch is false, hide the post.
+			if ( $query->is_search() && false === $restriction->get_setting( 'showInSearch' ) ) {
+				$handling = 'hide';
+			}
 
 			switch ( $handling ) {
 				case 'filter_post_content':

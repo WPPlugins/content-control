@@ -25,16 +25,26 @@ class Divi extends Controller {
 	}
 
 	/**
+	 * Check if controller is enabled.
+	 *
+	 * @return bool
+	 */
+	public function controller_enabled() {
+		return defined( 'ET_CORE_VERSION' );
+	}
+
+	/**
 	 * Conditionally disable Content Control for Divi builder.
 	 *
 	 * @param boolean $protection_is_disabled Whether protection is disabled.
 	 * @return boolean
 	 */
 	public function protection_is_disabled( $protection_is_disabled ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( isset( $_GET['et_fb'] ) && ! empty( $_GET['et_fb'] ) ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only builder-state check.
+		if ( isset( $_GET['et_fb'] ) && is_string( $_GET['et_fb'] ) && '' !== sanitize_text_field( wp_unslash( $_GET['et_fb'] ) ) ) {
 			return true;
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		return $protection_is_disabled;
 	}

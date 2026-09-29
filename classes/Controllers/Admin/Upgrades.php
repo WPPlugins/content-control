@@ -220,8 +220,7 @@ class Upgrades extends Controller {
 	 * @return void
 	 */
 	public function ajax_handler() {
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		if ( ! isset( $_REQUEST['nonce'] ) || ! wp_verify_nonce( wp_unslash( $_REQUEST['nonce'] ), 'content_control_upgrades' ) ) {
+		if ( ! isset( $_REQUEST['nonce'] ) || ! is_string( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ), 'content_control_upgrades' ) ) {
 			wp_send_json_error( __( 'Invalid nonce.', 'content-control' ) );
 		}
 
@@ -230,13 +229,13 @@ class Upgrades extends Controller {
 		}
 
 		try {
-			$stream   = new \ContentControl\Services\UpgradeStream( 'upgrades' );
 			$upgrades = $this->get_required_upgrades();
 			$count    = count( $upgrades );
+			$stream   = new \ContentControl\Services\UpgradeStream( 'upgrades' );
+			$stream->start();
 
 			// First do/while loop starts the stream and breaks if connection aborted.
 			do {
-				$stream->start();
 				$stream->start_upgrades( $count, __( 'Upgrades started', 'content-control' ) );
 
 				$failed_upgrades = [];
@@ -322,8 +321,7 @@ class Upgrades extends Controller {
 	 * @return void
 	 */
 	public function ajax_handler_demo() {
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		if ( ! isset( $_REQUEST['nonce'] ) || ! wp_verify_nonce( wp_unslash( $_REQUEST['nonce'] ), 'content_control_upgrades' ) ) {
+		if ( ! isset( $_REQUEST['nonce'] ) || ! is_string( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ), 'content_control_upgrades' ) ) {
 			wp_send_json_error( __( 'Invalid nonce.', 'content-control' ) );
 		}
 
@@ -389,7 +387,7 @@ class Upgrades extends Controller {
 	 * @return void
 	 */
 	public function admin_notices() {
-		if ( ! is_admin() ) {
+		if ( ! is_admin() || ! current_user_can( $this->container->get_permission( 'manage_settings' ) ) ) {
 			return;
 		}
 
@@ -470,7 +468,7 @@ class Upgrades extends Controller {
 	 * @return array<string,mixed>
 	 */
 	public function localize_vars( $vars ) {
-		if ( ! is_admin() ) {
+		if ( ! is_admin() || ! current_user_can( $this->container->get_permission( 'manage_settings' ) ) ) {
 			return $vars;
 		}
 

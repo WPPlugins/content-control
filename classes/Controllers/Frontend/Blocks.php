@@ -20,7 +20,9 @@ defined( 'ABSPATH' ) || exit;
 class Blocks extends Controller {
 
 	/**
-	 * Initialize Hooks & Filters
+	 * Initialize Hooks & Filters.
+	 *
+	 * @return void
 	 */
 	public function init() {
 		if ( is_admin() ) {
@@ -28,7 +30,7 @@ class Blocks extends Controller {
 		}
 
 		add_action( 'wp_loaded', [ $this, 'register_block_attributes' ], 100 );
-		add_filter( 'pre_render_block', [ $this, 'pre_render_block' ], 11, 3 );
+		add_filter( 'pre_render_block', [ $this, 'pre_render_block' ], 999, 3 );
 		add_filter( 'render_block', [ $this, 'render_block' ], 10, 2 );
 		add_filter( 'content_control/should_hide_block', [ $this, 'block_user_rules' ], 10, 2 );
 		add_action( 'wp_print_styles', [ $this, 'print_block_styles' ] );
@@ -68,7 +70,7 @@ class Blocks extends Controller {
 			'enabled' => false,
 		] );
 
-		return ! ! $controls['enabled'];
+		return (bool) $controls['enabled'];
 	}
 
 	/**
@@ -82,10 +84,57 @@ class Blocks extends Controller {
 			return null;
 		}
 
-		return wp_parse_args( $block['attrs']['contentControls'], [
+		/**
+		 * Controls for the block.
+		 *
+		 * @var array{enabled:bool,rules:array<string,mixed>} $controls
+		 */
+		$controls = wp_parse_args( $block['attrs']['contentControls'], [
 			'enabled' => false,
 			'rules'   => [],
 		] );
+
+		return $controls;
+	}
+
+	/**
+	 * Check block rules to see if it should be hidden from user.
+	 *
+	 * @param array{attrs:array<string,mixed>} $block Block to get controls for.
+	 *
+	 * @return boolean Whether the block should be hidden.
+	 */
+	public function should_hide_block( $block ) {
+		if ( protection_is_disabled() ) {
+			return false;
+		}
+
+		if ( ! $this->has_block_controls( $block ) ) {
+			return false;
+		}
+
+		$controls = $this->get_block_controls( $block );
+
+		if ( ! $controls['enabled'] ) {
+			return false;
+		}
+
+		/**
+		 * Filter whether to hide the block.
+		 *
+		 * @param bool  $should_hide Whether the block should be hidden.
+		 * @param array $rules  Rules to check.
+		 * @param array $block  The block being rendered.
+		 * @return bool
+		 */
+		$should_hide = apply_filters(
+			'content_control/should_hide_block',
+			false,
+			$controls['rules'],
+			$block
+		);
+
+		return $should_hide;
 	}
 
 	/**
@@ -98,50 +147,7 @@ class Blocks extends Controller {
 	 * @return string|null
 	 */
 	public function pre_render_block( $pre_render, $parsed_block, $parent_block ) {
-		if ( 'core/navigation' === $parsed_block['blockName'] ) {
-			$nav_menu_ref = ! empty( $parsed_block['attrs']['ref'] ) ? $parsed_block['attrs']['ref'] : 0;
-
-			if ( $nav_menu_ref ) {
-				$navigation_post = get_post( $nav_menu_ref );
-				$parsed_blocks   = parse_blocks( $navigation_post->post_content );
-			}
-
-			// TODO for some reason, controls applied to core/navigation-link are not being saved, or not appearing in attrs.
-		}
-
-		if ( ! isset( $parsed_block['attrs']['contentControls'] ) ) {
-			return $pre_render;
-		}
-
-		if ( protection_is_disabled() ) {
-			return $pre_render;
-		}
-
-		$controls = wp_parse_args( $parsed_block['attrs']['contentControls'], [
-			'enabled' => false,
-			'rules'   => [],
-		] );
-
-		if ( ! $controls['enabled'] ) {
-			return $pre_render;
-		}
-
-		/**
-		 * Filter whether to hide the block.
-		 *
-		 * @param bool  $should_hide Whether the block should be hidden.
-		 * @param array $rules  Rules to check.
-		 * @param array $parsed_block  The block being rendered.
-		 * @return bool
-		 */
-		$should_hide = apply_filters(
-			'content_control/should_hide_block',
-			false,
-			$controls['rules'],
-			$parsed_block
-		);
-
-		return $should_hide ? '' : $pre_render;
+		return $this->should_hide_block( $parsed_block ) ? '' : $pre_render;
 	}
 
 	/**
@@ -174,7 +180,7 @@ class Blocks extends Controller {
 	/**
 	 * Get any classes to be added to the outer block element.
 	 *
-	 * @param array<string,mixed> $block Block to get classes for.
+	 * @param array{attrs:array<string,mixed>} $block Block to get controls for.
 	 * @return null|string[]
 	 */
 	public function get_block_control_classes( $block ) {
@@ -199,7 +205,7 @@ class Blocks extends Controller {
 
 			foreach ( $hide_on as $device => $hidden ) {
 				if ( $hidden ) {
-					$classes[] = 'cc-hide-on-' . esc_attr( $device );
+					$classes[] = 'cc-hide-on-' . sanitize_html_class( $device );
 				}
 			}
 		}
@@ -208,11 +214,15 @@ class Blocks extends Controller {
 		 * Filter the classes to be added to the block.
 		 *
 		 * @param array $classes Classes to be added.
+		 * @param array $controls Controls for the block.
 		 * @param array $block Block to get classes for.
 		 *
 		 * @return string[]
 		 */
-		$classes = apply_filters( 'content_control/get_block_control_classes', $classes, $block );
+		$classes = apply_filters( 'content_control/get_block_control_classes', $classes, $controls, $block );
+		$classes = array_filter( $classes, 'is_string' );
+		$classes = array_map( 'sanitize_html_class', $classes );
+		$classes = array_filter( $classes );
 
 		return array_unique( $classes );
 	}
@@ -235,6 +245,13 @@ class Blocks extends Controller {
 			return $block_content;
 		}
 
+		// If the block should be hidden, return an empty string.
+		// This catches blocks that should be hidden but were missed by pre_render_block.
+		// This applies to core/navigation-link blocks for example.
+		if ( $this->should_hide_block( $block ) ) {
+			return '';
+		}
+
 		$classes = $this->get_block_control_classes( $block );
 
 		if ( empty( $classes ) ) {
@@ -244,7 +261,7 @@ class Blocks extends Controller {
 		// Enqueue the styles.
 		// wp_enqueue_style( 'content-control-block-styles' );.
 
-		$class_name = implode( ' ', $classes );
+		$class_name = esc_attr( implode( ' ', $classes ) );
 
 		/** Mimicing WP Cores usage in https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/block-supports/elements.php#L32 */
 		$html_element_matches = [];
@@ -279,81 +296,62 @@ class Blocks extends Controller {
 		$media_queries = $this->container->get_option( 'mediaQueries' );
 
 		if ( ! $media_queries ) {
-			?>
-			<style id="content-control-block-styles">
-				@media (max-width: 480px) {
-					.cc-hide-on-mobile {
-						display: none !important;
-					}
-				}
-				@media (min-width: 481px) and (max-width: 991px) {
-					.cc-hide-on-tablet {
-						display: none !important;
-					}
-				}
-				@media (min-width: 992px) {
-					.cc-hide-on-desktop {
-						display: none !important;
-					}
-				}
-			</style>
-			<?php
+			$styles  = "@media (max-width: 480px) {\n\t.cc-hide-on-mobile {\n\t\tdisplay: none !important;\n\t}\n}\n";
+			$styles .= "@media (min-width: 481px) and (max-width: 991px) {\n\t.cc-hide-on-tablet {\n\t\tdisplay: none !important;\n\t}\n}\n";
+			$styles .= "@media (min-width: 992px) {\n\t.cc-hide-on-desktop {\n\t\tdisplay: none !important;\n\t}\n}";
+			$this->enqueue_block_styles( $styles );
 			return;
 		}
 
-		$mobile_breakpoint  = isset( $media_queries['mobile'] ) ? $media_queries['mobile']['breakpoint'] : 640;
-		$tablet_breakpoint  = isset( $media_queries['tablet'] ) ? $media_queries['tablet']['breakpoint'] : 920;
-		$desktop_breakpoint = isset( $media_queries['desktop'] ) ? $media_queries['desktop']['breakpoint'] : 1440;
+		$mobile_breakpoint  = isset( $media_queries['mobile']['breakpoint'] ) ? absint( $media_queries['mobile']['breakpoint'] ) : 640;
+		$tablet_breakpoint  = isset( $media_queries['tablet']['breakpoint'] ) ? absint( $media_queries['tablet']['breakpoint'] ) : 920;
+		$desktop_breakpoint = isset( $media_queries['desktop']['breakpoint'] ) ? absint( $media_queries['desktop']['breakpoint'] ) : 1440;
 
 		$tablet_start  = $mobile_breakpoint + 1;
 		$desktop_start = $tablet_breakpoint + 1;
 
-		$styles[] = <<<CSS
-@media (max-width: {$mobile_breakpoint}px) {
-	.cc-hide-on-mobile {
-		display: none !important;
-	}
-}
-CSS;
-
-		$styles[] = <<<CSS
-@media (min-width: {$tablet_start}px) and (max-width: {$tablet_breakpoint}px) {
-	.cc-hide-on-tablet {
-		display: none !important;
-	}
-}
-CSS;
-
-		$styles[] = <<<CSS
-@media (min-width: {$desktop_start}px) and (max-width: {$desktop_breakpoint}px) {
-	.cc-hide-on-desktop {
-		display: none !important;
-	}
-}
-CSS;
+		$styles   = [];
+		$styles[] = sprintf( "@media (max-width: %dpx) {\n\t.cc-hide-on-mobile {\n\t\tdisplay: none !important;\n\t}\n}", $mobile_breakpoint );
+		$styles[] = sprintf( "@media (min-width: %dpx) and (max-width: %dpx) {\n\t.cc-hide-on-tablet {\n\t\tdisplay: none !important;\n\t}\n}", $tablet_start, $tablet_breakpoint );
+		$styles[] = sprintf( "@media (min-width: %dpx) and (max-width: %dpx) {\n\t.cc-hide-on-desktop {\n\t\tdisplay: none !important;\n\t}\n}", $desktop_start, $desktop_breakpoint );
 
 		unset( $media_queries['mobile'], $media_queries['tablet'], $media_queries['desktop'] );
 
 		foreach ( $media_queries as $media_query => $media_query_settings ) {
-			$breakpoint = $media_query_settings['breakpoint'];
+			if ( ! is_array( $media_query_settings ) || ! isset( $media_query_settings['breakpoint'] ) ) {
+				continue;
+			}
 
-			$style = <<<CSS
-@media (min-width: {$breakpoint}px) {
-	.cc-hide-on-{$media_query} {
-		display: none !important;
-	}
-}
-CSS;
+			$breakpoint        = absint( $media_query_settings['breakpoint'] );
+			$media_query_class = sanitize_html_class( $media_query );
+
+			if ( empty( $media_query_class ) ) {
+				continue;
+			}
+
+			$style = sprintf( "@media (min-width: %dpx) {\n\t.cc-hide-on-%s {\n\t\tdisplay: none !important;\n\t}\n}", $breakpoint, $media_query_class );
 
 			$styles[] = apply_filters( 'content_control/block_styles', $style, $media_query, $breakpoint );
 		}
 
 		$styles = implode( "\n", $styles );
 
-		?>
-		<style id="content-control-block-styles">
-			<?php echo $styles; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-		</style>
-		<?php
+		$this->enqueue_block_styles( $styles );
+	}
+
+	/**
+	 * Enqueue generated block-control styles.
+	 *
+	 * @param string $styles CSS styles.
+	 *
+	 * @return void
+	 */
+	protected function enqueue_block_styles( $styles ) {
+		$handle = 'content-control-block-styles';
+
+		wp_register_style( $handle, false, [], $this->container->get( 'version' ) );
+		wp_enqueue_style( $handle );
+		// Preserve valid HTML-like CSS syntax; wp_add_inline_style() handles style-tag safety.
+		wp_add_inline_style( $handle, $styles );
 	}
 }

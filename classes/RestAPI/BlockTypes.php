@@ -9,6 +9,7 @@
 namespace ContentControl\RestAPI;
 
 use WP_REST_Controller, WP_REST_Response, WP_REST_Server, WP_Error;
+use function ContentControl\plugin;
 use function ContentControl\get_block_types;
 use function ContentControl\sanitize_block_type;
 use function ContentControl\update_block_types;
@@ -47,7 +48,7 @@ class BlockTypes extends WP_REST_Controller {
 				[
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'get_block_types' ],
-					'permission_callback' => '__return_true', // Read only, so anyone can view.
+					'permission_callback' => [ $this, 'update_block_types_permissions' ],
 				],
 				[
 					'methods'             => WP_REST_Server::EDITABLE,
@@ -94,6 +95,8 @@ class BlockTypes extends WP_REST_Controller {
 
 		$error_message = __( 'Something went wrong, the block types could not be updated.', 'content-control' );
 
+		// Following line is sanity check to ensure get_block_types() returns an array to prevent runtime errors.
+		// @phpstan-ignore-next-line .
 		if ( ! is_array( get_block_types() ) ) {
 			return new WP_Error( '500', $error_message, [ 'status' => 500 ] );
 		}
@@ -121,7 +124,9 @@ class BlockTypes extends WP_REST_Controller {
 	 * @return WP_Error|bool
 	 */
 	public function update_block_types_permissions() {
-		return current_user_can( 'manage_options' ) || current_user_can( 'activate_plugins' );
+		return current_user_can( plugin()->get_permission( 'manage_settings' ) )
+			|| current_user_can( 'manage_options' )
+			|| current_user_can( 'activate_plugins' );
 	}
 
 	/**

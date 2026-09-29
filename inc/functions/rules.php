@@ -112,9 +112,9 @@ function allowed_user_roles() {
 		 *
 		 * @return array
 		 */
-		$roles = apply_filters( 'content_control/user_roles', wp_roles()->get_names() );
+		$roles = (array) apply_filters( 'content_control/user_roles', wp_roles()->get_names() );
 
-		if ( ! is_array( $roles ) || empty( $roles ) ) {
+		if ( empty( $roles ) ) {
 			$roles = [];
 		}
 	}
@@ -130,5 +130,10 @@ function allowed_user_roles() {
  */
 function is_post_type( $post_type ) {
 	global $post;
-	return is_object( $post ) && ( is_singular( $post_type ) || $post->post_type === $post_type );
+
+	if ( ! is_a( $post, '\WP_Post' ) ) {
+		return false;
+	}
+
+	return is_singular( $post_type ) || $post->post_type === $post_type;
 }

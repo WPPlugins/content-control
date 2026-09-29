@@ -1,55 +1,92 @@
-=== Content Control - The Ultimate User Access Restriction Plugin ===
+=== Content Control - The Ultimate Content Restriction Solution! Restrict Content, Create Conditional Blocks & More ===
 Contributors: codeatlantic, danieliser
-Author URI: https://code-atlantic.com/?utm_campaign=upgrade-to-pro&utm_source=plugins-page&utm_medium=plugin-ui&utm_content=action-links-upgrade-text
-Plugin URI: https://contentcontrolplugin.com/?utm_campaign=plugin-info&utm_source=readme-header&utm_medium=plugin-ui&utm_content=author-uri
+Plugin URI: https://code-atlantic.com/?utm_campaign=upgrade-to-pro&utm_source=plugins-page&utm_medium=plugin-ui&utm_content=action-links-upgrade-text
+Author URI: https://contentcontrolplugin.com/?utm_campaign=plugin-info&utm_source=readme-header&utm_medium=plugin-ui&utm_content=author-uri
 Donate link: https://code-atlantic.com/donate/?utm_campaign=donations&utm_source=readme-header&utm_medium=plugin-ui&utm_content=donate-link
-Tags: access control, content, content restriction, permission, private, restrict, restrict access, restriction, user, visibility, widget, block visibility
-Requires at least: 5.6
-Tested up to: 6.3.1
-Stable tag: 2.0.10
-Requires PHP: 5.6
-License: GPLv3 (or later)
+Tags: membership, access control, members only, content restriction, maintenance mode
+Requires at least: 6.2
+Tested up to: 7.1
+Stable tag: 2.7.4
+Requires PHP: 7.4
+License: GPL-2.0-or-later
 
-Unleash your WordPress content's potential! With Content Control, restrict your content, pages, posts, widgets, and even individual blocks with precision, based on user status, roles, device type & more.
+Restrict content based on login status, user roles, device type & more. Monetize your content with a paywall or members-only content.
 
 == Description ==
 
-Content Control v2.0 is a transformative plugin, enabling you to fine-tune every aspect of your WordPress website's content. Dictate who sees what, where and when - whether it's pages, posts, widgets, using our shortcode, or even individual block visibility. Your content, your rules, executed with precision!
+Content Control is a transformative plugin, allowing you to fine-tune every aspect of your WordPress website's content. Decide who gets to see what, where, and when - be it pages, posts, widgets, or individual block visibility using our handy shortcode. Your content, your rules, executed perfectly!
 
-Content Control is user-friendly, yet powerful, catering to logged in users, specific user roles or logged out users. Our controls even extend to the block level, providing unparalleled control for Gutenberg and Full Site Editor users.
+Content Control is intuitive and powerful, designed for all users—whether logged in, holding specific roles, or even guests. Need top-tier content restriction or a dependable access manager for your site? Look no further. We've expanded our controls to include Gutenberg and Full Site Editor, giving you unmatched command.
 
 = Key Features =
 
-Content Control is packed with features that allow you to:
+Discover what Content Control brings to your table:
 
-- Full control over your sites content, pages, posts, widgets, and even individual blocks.
+- Full control over your site's content, restrict user access with ease!.
+- Create a **Paid Membership** sites using your favorite or existing ecommerce plugins.
+- Set up a seamless paywall for your content, providing teasers for users and prompting them to purchase access.
 - Per block controls for Gutenberg and Full Site Editor, including user roles, device type, and more.
   - Responsive block controls with customizable breakpoints.
   - Control block visibility by user status, roles, device type & more.
 - Restrict access to pages, posts, widgets, and individual blocks based on user status, roles, device type & more.
-- Manage access to [media attachment pages](https://www.hongkiat.com/blog/wordpress-attachment-pages/), tags, categories, formats for logged in/out users or specific user roles.
-- Display a custom message to users who do not have permission to view the content
-- Redirect users without access permission to a login page, website homepage, or a custom URL.
+- Offer membership tools for crafting membership access and members-only content.
+- Provide responsive block designs that adapt to varying device sizes.
+- Lockdown content selectively for improved user experiences.
+- Implement role-based redirections to guide users effectively.
+- Unlock the power of subscription content and monetization strategies.
+- Safeguard specific categories, tags, custom post types, and custom taxonomies.
+- Manage access to [media attachment pages](https://www.hongkiat.com/blog/wordpress-attachment-pages/) for logged in/out users or specific user roles.
+- Display a custom message to users who do not have permission to view the content.
 - Display specific content on a page or post to logged in users only, specific user roles, or logged out users.
-- Use the `[content_control]` shortcode to protect content inline.
+- Redirect users without access permission to a login page, website homepage, or a custom URL.
+- Highlight subscriber-only content for premium users.
+- Use the `[content_control]` shortcode to protect content inline and cater to subscriber preferences.
 - Control widget visibility by selecting the user type that can view each widget.
+- Conditionally show coming soon or maintenance mode pages based on various rules.
+- Restrict access to your site's REST API endpoints.
 
 [Content Control Documentation](https://contentcontrolplugin.com/docs/?utm_campaign=plugin-info&utm_source=readme-description&utm_medium=wordpress&utm_content=documentation-link)
 
-**Note: Content Control restricts media access at the content level via media attachment pages. It does not restrict server-level access to actual media files (e.g.: .jpg, .gif, .pdf, .webp files).**
+= Pro Features =
 
-= Brought to You by Code Atlantic =
+Content Control Pro, with advanced features like:
 
-Content Control is a [Code Atlantic][codeatlantic] product. We pride ourselves on creating high-quality WordPress plugins designed to help your WordPress sites thrive.
+- Content Teasers for Paywalls, giving your users a sneak peek, leaving them wanting more.
+- Optimize your WooCommerce & Easy Digital Downloads (EDD) & Paid Memberships Pro experiences with advanced rules.
+- Schedule blocks, controlling content visibility timings using customizable scheduling rules.
+- Dive deeper with advanced block rules and a boolean editor.
+- Customize login, registration & recovery page urls. Custom login urls give a more personalized user experience.
 
-Explore some of our most popular plugins:
+[Upgrade to Content Control Pro](https://contentcontrolplugin.com/pricing/?utm_campaign=plugin-info&utm_source=readme-description&utm_medium=wordpress&utm_content=upgrade-link)
 
-- **[Popup Maker][popupmaker]** - #1 Popup & Marketing Plugin for WordPress
-- **[User Menus][usermenus]** - Show, Hide & Customize Menu Items For Different Users
+**Note**: Content Control handles media access via content on media attachment pages but won't restrict direct server-level access to media files.
+
+= Passionately Crafted by Code Atlantic =
+
+At [Code Atlantic][codeatlantic], we're passionate about crafting tools that empower your digital journey. Content Control is a testament to our commitment to quality.
+
+Dive into some of our renowned plugins:
+
+- **[Popup Maker][popupmaker]** - The #1 Popup & Marketing Plugin for WordPress
+- **[User Menus][usermenus]** - Innovatively Show, Hide & Customize Menu Items
 
 [codeatlantic]: https://code-atlantic.com "Code Atlantic - High Quality WordPress Plugins"
 [popupmaker]: https://wppopupmaker.com "#1 Popup & Marketing Plugin for WordPress"
 [usermenus]: https://wordpress.org/plugins/user-menus/ "Show, Hide & Customize Menu Items For Different Users"
+
+== External services ==
+
+= Legacy Content Control Pro licensing =
+
+Content Control's free features do not require an external service. When an active Content Control Pro version older than 1.3.0 is installed, a temporary compatibility layer connects to Content Control's licensing service so the existing Pro license can be activated, deactivated, and checked while Pro is being upgraded.
+
+These requests send the license key, site URL, Content Control Pro product identifier, requested licensing action, and WordPress environment type. License-status checks also send the product name "Content Control Pro"; deactivation requests send "Content Control." Requests occur only for these legacy Pro installations during license actions and daily license-status checks.
+
+This service is provided by Code Atlantic LLC:
+
+- Service endpoint: https://contentcontrolplugin.com/edd-sl-api/
+- Terms: https://contentcontrolplugin.com/docs/policies/terms-conditions/
+- Privacy Policy: https://code-atlantic.com/privacy-policy/
 
 == Installation ==
 
@@ -61,6 +98,10 @@ If you need help getting started with Content Control please see [FAQs][faq page
 [faq page]: https://wordpress.org/plugins/content-control/faq/ "Content Control FAQ"
 
 == Frequently Asked Questions ==
+
+= Can I offer paid memberships with Content Control? =
+
+Currently this is available in our Pro version when coupled with your favorite ecommerce plugins such as WooCommerce, Easy Digital Downloads & Paid Memberships Pro.
 
 = Where can I get support? =
 
@@ -82,6 +123,183 @@ Bugs can be reported either in our support forum or we are happy to accept PRs o
 8. Restrict widgets as well.
 
 == Changelog ==
+
+= v2.7.4 - 09/20/2026 =
+
+* Maintenance: Removed legacy APIs deprecated since version 2.0.
+
+= v2.7.3 - 09/01/2026 =
+
+* Fix: Direct Content Control Pro customers to the appropriate product review form.
+
+= v2.7.2 - 08/26/2026 =
+
+* Improvement: Refined request-scoped upgrade stream initialization for broader hosting compatibility.
+
+= v2.7.1 - 08/20/2026 =
+
+* Security: Hardened administrative REST endpoints and request validation.
+* Fix: Corrected handling of encoded query parameters in restriction return URLs.
+* Compatibility: Improved BetterDocs searches and filtered block-control styles.
+
+= v2.7.0 - 08/20/2026 =
+
+* Feature: Added child and ancestor conditions for hierarchical taxonomies.
+* Feature: Added an inline option to the `[content_control]` shortcode.
+* Fix: Prevented a PHP warning on the Plugins screen when update metadata omits the plugin slug.
+
+= v2.6.6 - 08/13/2026 =
+
+* Security: Restricted REST API access to global plugin settings to authorized administrators.
+
+= v2.6.5 - 05/27/2025 =
+
+* Tweak: Passed the original filtered content to the restricted message filter.
+
+= v2.6.4 - 05/09/2025 =
+
+* Fix: Revert change in previous update that broke rendering of some shortcodes within `[content_control]` shortcode inner contents.
+
+= v2.6.3 - 05/08/2025 =
+
+* Fix: Excerpt rendering when custom message wasn't set.
+
+= v2.6.2 - 04/22/2025 =
+
+* Security: Escaped `[content_control]` `message` attribute.
+* Fix: Misc JS bugs in admin.
+* Developer: Added new `content_control/pre_restrict_content` & `content_control/pre_restrict_excerpt` filters to allow overloading/short curcuiting the default restriction application.
+
+= v2.6.1 - 03/15/2025 =
+
+* Improvement: Only fetch titles & ids when loading posts/taxonomy for the Restriction Editor. Reducing request overhead.
+* Improvement: Ensure taxonomies are also removed from search appropriately.
+* Improvement: Reduce memory footprint of overloaded object handling.
+* Tweak: Adjust rest intent when using search endpoint or arg for better detection.
+* Fix: Prevent undefined post type or taxonomy `public` arg from generating warning notices.
+* Fix: Prvent warnings due to translations being loaded too early.
+
+= v2.6.0 - 03/11/2025 =
+
+* Feature: Added new setting to control restricted content visibility in search results
+  * Site owners can now choose to completely hide restricted content from search results
+  * Includes detailed security guidance when enabling search visibility
+  * Helps prevent unintended exposure of sensitive information through search
+  * Resolves concerns addressed in CVE-2024-11153 by default, now requiring explicit admin consent to show items in search results.
+* Performance: Improved asset minification.
+
+= v2.5.0 - Restriction Check Improvements - 08/18/2024 =
+
+* Improvement: Change rule processing to be more explicit for each context/rule type, improving performance & reliability of how rules are handled in some edge cases.
+* Improvement: Update `content_control_known_blockTypes` option to not be autoloaded.
+* Improvement: Update QueryMonitor output to differentiate between terms & posts.
+* Fix: Error due to invalid return value variable name.
+
+= v2.4.0 - Performance Matters - 06/21/2024 =
+
+* Improvement: Optimized the order we determine if we can skip checking restrictions for any givem content type. Thanks to PolyLang team for the suggestion.
+* Improvement: Better coverage for taxonomy query detection & filtering.
+* Improvement: Added inertnal function caches to drastically reduce overhead of checking restrictions. This may result in a significant performance increase for large sites or sites with many restrictions.
+* Improvement: Only generate list of page template types for rules when in the admin, saving potential DB query.
+* Tweak: Explicitly bail on rule checks for unknown Rest API endpoints as we don't currently fully support them. Filter below added to allow modifying this behavior.
+* Tweak: Remove upsell message when pro version is active.
+* Fix: Bug with restricting logged in users from content when the user had post_edit permissions for the post.
+* Developer: Added new internal globals variable handler instead of using `global $vars` directly. Set of helper functions available to get/set/push/pop global variables.
+* Developer: Made controllers more efficient by conditionally loading them only when needed.
+* Developer: Added new filter `content_control/determine_uknonwn_rest_api_intent` to allow 3rd party plugins to modify the REST API intent used in rule checks specifically for unknown intents.
+* Developer: Added new filter `content_control/request_is_excluded_rest_endpoint` to allow 3rd party plugins to exclude/include custom REST API endpoints from restriction checks.
+* Developer: Added new filter `'content_control/pre_query_can_be_ignored` allowing early return for known ignorable queries.
+* Developer: Added second paramter to the`content_control/get_rest_api_intent` filter pass the `$rest_route`.
+
+= v2.3.0 - 05/23/2024 =
+
+* Improvement: Added more full coverage of all query types for for restriction handling. This helps catch more custom/3rd party AJAX search queries that were not being filtered.
+* Improvement: Added better handling for excluding queries and admin views from restrictions.
+* Improvement: Added filters for easier compatibility fixes with 3rd party plugins.
+* Improvement: Added support/fixes for BetterDocs custom AJAX searching.
+* Improvement: Added support/fixes for Blocksy theme custom AJAX searching.
+* Fix: Bug where $post->ID was used without checking if $post was set.
+* Developer: Added new filter `content_control/get_rest_api_intent` to allow 3rd party plugins to modify the REST API intent used in rule checks.
+
+= v2.2.8 - 05/07/2024 =
+
+- Fix: Issue causing some non-admin AJAX requests to the REST API from being run through protection checks.
+- Fix: Error when using page template rules & global $post is not set properly.
+
+= v2.2.7 - 03/20/2024 =
+
+- Improvement: Fix plugin preview blueprint file location.
+
+= v2.2.6 - 03/20/2024 =
+
+- Improvement: Add plugin preview blueprint support.
+
+= v2.2.5 - 03/20/2024 =
+
+- Improvement: Logic for protection being disabled was improved to be more efficient.
+- Fix: Bug with The Events Calendar showing blank screen when using Redirect restriction.
+- Fix: Bug where redirect based restrictions failed on The Events Calendar pages.
+- Fix: Typo in order of widget REST API check conditionals.
+
+= v2.2.4 - 03/20/2024 =
+
+- Fix: Enforced strict versioning in autoload build tool that recently auto updated causing the autoloader to suddenly leak unprefixed classes. This was causing random issues in combination with [incompatible autoloading by other plugins](https://pressidium.com/blog/wordpress-plugin-conflicts-how-to-prevent-composer-dependency-hell/).
+
+= v2.2.3 - 03/19/2024 =
+
+- Fix: Recurssion error with taxonomy queries due to calling setup_post during get_terms query. WooCommerce then setup global $product, which called another taxonomy query, and so on.
+- Fix: Bug when modified WP_Term_Query->terms arrays of ints were passed instead of epxected term objects.
+
+= v2.2.2 - 03/19/2024 =
+
+- Fix: Bug with new taxonomy query filter. For now this is limited to the REST API only.
+
+= v2.2.1 - 03/18/2024 =
+
+- Fix: Bug where the plugin had errors on taxonomy pages or queries.
+- Fix: Error when Term query taxonomy arg was not an array.
+
+= v2.2.0 - 03/17/2024 =
+
+- Feature: Add support for [restricing content in the REST API](https://contentcontrolplugin.com/features/rest-api/).
+- Feature: Add support for terms in WP term queries.
+- Fix: Nav Menu Link user rule not working properly.
+- Fix: Prevent "Required Upgrade" notices on new installs.
+- Tweak: Only show "Required Upgrade" notices to admins with plugin management permissions.
+- Dev:: Added new field type `userselect` for choosing users with search.
+
+= v2.1.0 - 12/08/2023 =
+
+**NOTE**: Plugin now requires PHP 7.4+ & WP 6.2+. The plugin likely still works on older versions, but now only officialy support these versions and up.
+
+- Improvement: Preloaded plugin settings on admin pages to decrease delay before settings are available to JS. This should help settings not showing up in the editor when first loading the page.
+- Tweak: Changed `'content_control/get_block_control_classes'` filter to include the $controls found in the block.
+- Tweak: Various style improvements to admin pages for consistency.
+- Fix: Typo in fetching of taxonomy labels for rule generation. This could have led to rule search results not being shown with proper labels (or empty labels).
+- Fix: Block scanner running for all users, not just admins, triggered AJAX events that were denied every time author entered block editor.
+- Fix: Styling issues with WP 6.4 checkbox changes.
+- Fix: Bug when filtering restrictions in the list view and no results remained, causing the filters to not work properly witoout a page refresh.
+- Developer: Core plugin class now is extendible to allow addons to get full access to plugin internals.
+- Developer: Added useFields api which will be used in future versions of the plugin to allow 3rd party plugins to add their own fields to the restriction editor.
+- Developer: Added multiple new components for field organization and layout: `FieldRow`, `FieldPanel`.
+- Developer: Added new `'content-control.data.registry'` hook in JavaScript to allow addons to register their own data stores for use in the editor & settings pages.
+- Developer: Added new `'content_control/restriction/bypass_user_requirements'` PHP filter to allow addons to bypass user requirements for more specific restrictions.
+
+
+= v2.0.12 - 10/26/2023 =
+
+- Fix: Prevent extra 301 redirect due to missing trailing slash on some URLs.
+- Fix: Issue with Custom Message replacement not always working on pages built with Elementor.
+
+= v2.0.11 - 10/04/2023 =
+
+- Improvement: Query Monitor integration to show which restrictions are active on a page.
+  - Shows global settings that may be affecting the page.
+  - Shows which restrictions are active on the page.
+  - Shows which posts are being filtered out of queries and by which restriction.
+- Tweak: Ensure upgrade stream doesn't send headers if they were already sent.
+- Tweak: Make second arg on get_the_excerpt filter optional to prevent errors with some plugins.
+- Fix: Bug when using `content_control/check_all_restrictions` filter that caused rules to not compare properly.
 
 = v2.0.10 - 10/01/2023 =
 

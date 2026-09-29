@@ -7,6 +7,8 @@
 
 namespace ContentControl;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Returns an array of the default permissions.
  *
@@ -85,6 +87,7 @@ function get_default_restriction_settings() {
 		'showExcerpts'            => false,
 		'overrideMessage'         => false,
 		'customMessage'           => '',
+		'showInSearch'            => false,
 		'conditions'              => [
 			'logicalOperator' => 'and',
 			'items'           => [],

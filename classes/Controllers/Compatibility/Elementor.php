@@ -26,6 +26,15 @@ class Elementor extends Controller {
 	}
 
 	/**
+	 * Check if controller is enabled.
+	 *
+	 * @return bool
+	 */
+	public function controller_enabled() {
+		return class_exists( '\Elementor\Plugin' ) || did_action( 'elementor/loaded' );
+	}
+
+	/**
 	 * Conditionally disable Content Control for Elementor builder.
 	 *
 	 * @param boolean $is_disabled Whether protection is disabled.
@@ -33,11 +42,11 @@ class Elementor extends Controller {
 	 */
 	public function protection_is_disabled( $is_disabled ) {
 		// If already disabled, no reason to continue.
-		if ( $is_disabled ) {
+		if ( $is_disabled || ! did_action( 'elementor/loaded' ) ) {
 			return $is_disabled;
 		}
 
-		return did_action( 'elementor/loaded' ) && $this->elementor_builder_is_active();
+		return $this->elementor_builder_is_active();
 	}
 
 	/**
@@ -62,21 +71,18 @@ class Elementor extends Controller {
 	 */
 	public function elementor_builder_is_active() {
 		// Check if this is the admin theme builder app.
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended Simple & direct string comparison.
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only routing check.
 		if (
 			is_admin() &&
-			// Disable notices as this is a generic string comparison to prevent doing a lot of work.
-			// phpcs:disable WordPress.Security.NonceVerification.Recommended
 			! empty( $_GET['page'] ) &&
-			'elementor-app' === $_GET['page']
-			// phpcs:enable WordPress.Security.NonceVerification.Recommended
-			) {
+			is_string( $_GET['page'] ) &&
+			'elementor-app' === sanitize_key( wp_unslash( $_GET['page'] ) )
+		) {
 			return true;
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
-		if ( ! class_exists( '\Elementor\Plugin' ) ||
-			! isset( \Elementor\Plugin::$instance )
-				) {
+		if ( ! class_exists( '\Elementor\Plugin' ) || ! isset( \Elementor\Plugin::$instance ) ) {
 			return false;
 		}
 
